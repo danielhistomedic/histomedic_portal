@@ -1,0 +1,581 @@
+/*! Bootstrap 5 integration for DataTables
+ *
+ * ©2020 SpryMedia Ltd, all rights reserved.
+ * License: MIT datatables.net/license/mit
+ */
+
+table.dataTable {
+    clear: both;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+    max-width: none !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+}
+
+table.dataTable td,
+table.dataTable th {
+    -webkit-box-sizing: content-box;
+    box-sizing: content-box;
+}
+
+table.dataTable td.dataTables_empty,
+table.dataTable th.dataTables_empty {
+    text-align: center;
+}
+
+table.dataTable.nowrap th,
+table.dataTable.nowrap td {
+    white-space: nowrap;
+}
+
+div.dataTables_wrapper div.dataTables_length label {
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+}
+
+div.dataTables_wrapper div.dataTables_length select {
+    width: auto;
+    display: inline-block;
+}
+
+div.dataTables_wrapper div.dataTables_filter {
+    text-align: right;
+}
+
+div.dataTables_wrapper div.dataTables_filter label {
+    font-weight: normal;
+    white-space: nowrap;
+    text-align: left;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+    margin-left: 0.5em;
+    display: inline-block;
+    width: 175px !important;
+}
+
+div.dataTables_wrapper div.dataTables_info {
+    padding-top: 0.85em;
+}
+
+div.dataTables_wrapper div.dataTables_paginate {
+    margin: 0;
+    white-space: nowrap;
+    text-align: right;
+}
+
+div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+    margin: 2px 0;
+    white-space: nowrap;
+    justify-content: flex-end;
+}
+
+div.dataTables_wrapper div.dataTables_processing {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    margin-left: -100px;
+    margin-top: -26px;
+    text-align: center;
+    padding: 1em 0;
+}
+
+table.dataTable>thead>tr>th:active,
+table.dataTable>thead>tr>td:active {
+    outline: none;
+}
+
+table.dataTable>thead>tr>th:not(.sorting_disabled),
+table.dataTable>thead>tr>td:not(.sorting_disabled) {
+    padding-right: 30px;
+}
+
+table.dataTable>thead .sorting,
+table.dataTable>thead .sorting_asc,
+table.dataTable>thead .sorting_desc,
+table.dataTable>thead .sorting_asc_disabled,
+table.dataTable>thead .sorting_desc_disabled {
+    cursor: pointer;
+    position: relative;
+}
+
+table.dataTable>thead .sorting:before,
+table.dataTable>thead .sorting:after {
+    position: absolute;
+    bottom: 1em;
+    display: block;
+    opacity: 0.3;
+}
+
+table.dataTable>thead .sorting_asc:before,
+table.dataTable>thead .sorting_asc:after {
+    position: absolute;
+    bottom: 1em;
+    display: block;
+    opacity: 0.3;
+}
+
+table.dataTable>thead .sorting_desc:before,
+table.dataTable>thead .sorting_desc:after {
+    position: absolute;
+    bottom: 1em;
+    display: block;
+    opacity: 0.3;
+}
+
+table.dataTable>thead .sorting_asc_disabled:before,
+table.dataTable>thead .sorting_asc_disabled:after {
+    position: absolute;
+    bottom: 1em;
+    display: block;
+    opacity: 0.3;
+}
+
+table.dataTable>thead .sorting_desc_disabled:before,
+table.dataTable>thead .sorting_desc_disabled:after {
+    position: absolute;
+    bottom: 1em;
+    display: block;
+    opacity: 0.3;
+}
+
+table.dataTable>thead .sorting:before,
+table.dataTable>thead .sorting_asc:before,
+table.dataTable>thead .sorting_desc:before,
+table.dataTable>thead .sorting_asc_disabled:before,
+table.dataTable>thead .sorting_desc_disabled:before {
+    right: 1em;
+    content: "↑";
+}
+
+table.dataTable>thead .sorting:after,
+table.dataTable>thead .sorting_asc:after,
+table.dataTable>thead .sorting_desc:after,
+table.dataTable>thead .sorting_asc_disabled:after,
+table.dataTable>thead .sorting_desc_disabled:after {
+    right: 0.5em;
+    content: "↓";
+}
+
+table.dataTable>thead .sorting_asc:before,
+table.dataTable>thead .sorting_desc:after {
+    opacity: 1;
+}
+
+table.dataTable>thead .sorting_asc_disabled:before,
+table.dataTable>thead .sorting_desc_disabled:after {
+    opacity: 0;
+}
+
+div.dataTables_scrollHead table.dataTable {
+    margin-bottom: 0 !important;
+}
+
+div.dataTables_scrollBody table {
+    border-top: none;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+div.dataTables_scrollBody table thead .sorting:before,
+div.dataTables_scrollBody table thead .sorting_asc:before,
+div.dataTables_scrollBody table thead .sorting_desc:before,
+div.dataTables_scrollBody table thead .sorting:after,
+div.dataTables_scrollBody table thead .sorting_asc:after,
+div.dataTables_scrollBody table thead .sorting_desc:after {
+    display: none;
+}
+
+div.dataTables_scrollBody table tbody tr:first-child th,
+div.dataTables_scrollBody table tbody tr:first-child td {
+    border-top: none;
+}
+
+div.dataTables_scrollFoot>.dataTables_scrollFootInner {
+    box-sizing: content-box;
+}
+
+div.dataTables_scrollFoot>.dataTables_scrollFootInner>table {
+    margin-top: 0 !important;
+    border-top: none;
+}
+
+@media screen and (max-width: 767px) {
+
+    div.dataTables_wrapper div.dataTables_length,
+    div.dataTables_wrapper div.dataTables_filter,
+    div.dataTables_wrapper div.dataTables_info {
+        text-align: center;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate {
+        text-align: center;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+        justify-content: center !important;
+    }
+}
+
+table.dataTable.table-sm>thead>tr>th:not(.sorting_disabled) {
+    padding-right: 20px;
+}
+
+table.dataTable.table-sm .sorting:before,
+table.dataTable.table-sm .sorting_asc:before,
+table.dataTable.table-sm .sorting_desc:before {
+    top: 5px;
+    right: 0.85em;
+}
+
+table.dataTable.table-sm .sorting:after,
+table.dataTable.table-sm .sorting_asc:after,
+table.dataTable.table-sm .sorting_desc:after {
+    top: 5px;
+}
+
+table.table-bordered.dataTable {
+    border-right-width: 0;
+}
+
+table.table-bordered.dataTable thead tr:first-child th,
+table.table-bordered.dataTable thead tr:first-child td {
+    border-top-width: 1px;
+}
+
+table.table-bordered.dataTable th,
+table.table-bordered.dataTable td {
+    border-left-width: 0;
+}
+
+table.table-bordered.dataTable th:first-child,
+table.table-bordered.dataTable td:first-child {
+    border-left-width: 0px;
+}
+
+table.table-bordered.dataTable th:last-child,
+table.table-bordered.dataTable td:last-child {
+    border-right-width: 1px;
+}
+
+table.table-bordered.dataTable th,
+table.table-bordered.dataTable td {
+    border-bottom-width: 0px;
+}
+
+div.dataTables_scrollHead table.table-bordered {
+    border-bottom-width: 0;
+}
+
+div.table-responsive>div.dataTables_wrapper>div.row {
+    margin: 0;
+}
+
+div.table-responsive>div.dataTables_wrapper>div.row>div[class^=col-]:first-child {
+    padding-left: 0;
+}
+
+div.table-responsive>div.dataTables_wrapper>div.row>div[class^=col-]:last-child {
+    padding-right: 0;
+}
+
+.dataTables_wrapper .selected {
+    background: #f5f6fb;
+    cursor: pointer;
+}
+
+#delete-datatable tr {
+    cursor: pointer;
+}
+
+
+/*-------------------------------------------
+[ dataTables_length ]*/
+
+.dataTables_length {
+    float: left;
+}
+
+
+/*-------------------------------------------
+[ buttons ]*/
+
+.buttons-collection {
+    color: var(--primary-bg-color) !important;
+    background: transparent !important;
+    background-image: none !important;
+    border-color: #ced4da !important;
+}
+
+
+/* .transparent-mode .buttons-collection {
+    color: var(--bs-gray-300)!important;
+    background: transparent!important;
+    background-image: none!important;
+    border-color: #3e506d!important;
+} */
+
+.buttons-excel {
+    display: none;
+    color: var(--primary-bg-color) !important;
+    background: transparent !important;
+    background-image: none !important;
+    border-color: #ced4da !important;
+    margin-left: 10px;
+}
+
+
+/* .transparent-mode .buttons-excel {
+    color: var(--bs-gray-300)!important;
+    background: transparent!important;
+    background-image: none!important;
+    border-color: #3e506d!important;
+} */
+
+@media (min-width: 768px) {
+    .table-responsive.export-table .dt-buttons.btn-group {
+        position: absolute;
+        top: 0px;
+        left: 206px;
+    }
+}
+
+.btn-group .dt-button-collection .dropdown-menu {
+    font-size: 12px !important;
+}
+
+
+/*-------------------------------------------
+[ dt-control ]*/
+
+table.dataTable tr.dt-hasChild td.dt-control:before {
+    content: "-";
+    background-color: var(--primary-bg-hover);
+    cursor: pointer;
+}
+
+table.dataTable td.dt-control:before {
+    height: 1em;
+    width: 1em;
+    margin-top: -9px;
+    display: inline-block;
+    color: white;
+    border: .15em solid white;
+    border-radius: 1em;
+    box-shadow: 0 0 0.2em #444;
+    box-sizing: content-box;
+    text-align: center;
+    text-indent: 0 !important;
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1em;
+    content: "+";
+    background-color: var(--primary-bg-color);
+    cursor: pointer;
+}
+
+
+/*-------------------------------------------
+[ select ]*/
+
+.select-info {
+    margin-left: 4px;
+    font-weight: 300;
+    font-style: italic;
+}
+
+.select-item {
+    color: var(--primary-bg-color) !important;
+}
+
+
+/*-------------------------------------------
+[ dataTables ]*/
+
+.dataTables_empty {
+    float: left;
+}
+
+.dataTables_wrapper .selected {
+    /* background: #3385d326!important; */
+}
+
+
+/* .transparent-mode .dataTables_wrapper .selected {
+    background: #e8465e64!important;
+} */
+
+
+/*-------------------------------------------
+[ Tr / Th ]*/
+
+table.dataTable thead tr:nth-child(1) {
+    background: #3097F6;
+}
+
+table.dataTable thead tr:nth-child(1)>th {
+    color: var(--bs-table-color) !important;
+    vertical-align: middle;
+    /* border-bottom: 1px solid; */
+    /* border-color: #f5f5f5 !important; */
+    font-size: 13px;
+    padding-top: 9px;
+    padding-bottom: 8px;
+}
+
+
+/* .table-hover tbody tr:hover,
+.table-hover tbody th {
+    background-color: var(--secondary01)!important;
+} */
+
+
+/* .transparent-mode .table-hover tbody tr:hover,
+.transparent-mode .table-hover tbody th {
+    background-color: var(--secondary01)!important;
+} */
+
+.table-comisiones:nth-child(1)>th {
+    background: linear-gradient(to bottom right, #ED7D2A 20%, #E41561 80%);
+}
+
+
+/* .transparent-mode .table-comisiones:nth-child(1)>th {
+    background: linear-gradient(to bottom right, #ed7d2a6b 20%, #e4156142 80%);
+} */
+
+
+/*-------------------------------------------
+[ Custom ]*/
+
+.table-light {
+    background: var(--secondary01);
+}
+
+
+/* .transparent-mode .table-light {
+    background: var(--blue);
+} */
+
+
+/* .transparent-mode .table-hover .table-light:hover {
+    background-color: var(--blue);
+} */
+
+
+/*-------------------------------------------
+[ Custom News]*/
+
+table.dataTable>tbody>tr.selected>* {
+    box-shadow: inset 0 0 0 9999px #3385d326 !important;
+    color: rgb(255, 255, 255);
+    color: #1d2127
+}
+
+
+/* 
+table.dataTable>tbody>tr.selected a {
+    color: rgb(9, 10, 11);
+    color: rgb(var(--dt-row-selected-link))
+}
+
+table.dataTable.table-striped>tbody>tr.odd>* {
+    box-shadow: inset 0 0 0 9999px #eba0000f;
+}
+
+table.dataTable.table-striped>tbody>tr.odd.selected>* {
+    box-shadow: inset 0 0 0 9999px #eba1002b !important;
+    box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-selected), 0.95)
+}
+
+table.dataTable.table-hover>tbody>tr:hover>* {
+    box-shadow: inset 0 0 0 9999px #fff4df !important;
+    color: #ba6e00;
+}
+
+table.dataTable.table-hover>tbody>tr.selected:hover>* {
+    box-shadow: inset 0 0 0 9999px #fff4df !important;
+    box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-selected), 0.975);
+    color: #ba6e00;
+}
+
+html.dark table.dataTable.table-hover>tbody>tr:hover>* {
+    box-shadow: inset 0 0 0 9999px #282d36 !important;
+    color: #cfaa75;
+}
+
+html.dark table.dataTable.table-hover>tbody>tr.selected:hover>* {
+    box-shadow: inset 0 0 0 9999px #282d36 !important;
+    box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-selected), 0.975);
+    color: #cfaa75;
+} */
+
+.dataTables_wrapper .dataTables_empty {
+    padding: 6px 12px;
+    text-align: center;
+}
+
+.select-item {
+    color: rgb(255 57 57) !important;
+    font-weight: 600;
+}
+
+.page-link {
+    font-size: 12px;
+}
+
+
+/*==================================================================
+[ Table ] */
+
+
+/* .table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-accent-bg: #eba0000f;
+    color: var(--bs-table-striped-color);
+}
+*/
+
+.table-hover>tbody>tr:hover>* {
+    /* color: #8a4a00; */
+}
+
+
+/*
+html.dark .table-striped>tbody>tr:nth-child(2n+1)>td,
+html.dark .table-striped>tbody>tr:nth-child(2n+1)>th {
+    background-color: #282d36;
+}
+ */
+
+
+/*==================================================================
+[ Table - column_highlight ] */
+
+.highlight {
+    color: inherit;
+    padding: 3px 0px;
+}
+
+table.dataTable span.column_highlight {
+    background-color: #ffff88;
+    border-radius: 0.2rem;
+    padding: 3px 0px;
+}
+
+html.dark table.dataTable span.column_highlight {
+    background-color: #65542c;
+    border-radius: 0.2rem;
+    padding: 3px 0px;
+}
+
+table.dataTable span.highlight {
+    background-color: #FFFF88;
+    border-radius: 0.2rem;
+}
+
+html.dark table.dataTable span.highlight {
+    background-color: #65542c;
+    border-radius: 0.2rem;
+}

@@ -1,0 +1,1174 @@
+/* Add here all your CSS customizations */
+
+
+/*==================================================================
+[ Custom General CSS ] */
+
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+    color: var(--bs-gray-400) !important;
+    /* font-weight: 400; */
+}
+
+input:-moz-placeholder,
+textarea:-moz-placeholder {
+    /* Firefox 18- */
+    color: var(--bs-gray-400) !important;
+    /* font-weight: 400; */
+}
+
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+    /* Firefox 19+ */
+    color: var(--bs-gray-400) !important;
+    /* font-weight: 400; */
+}
+
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder {
+    color: var(--bs-gray-400) !important;
+    /* font-weight: 400; */
+}
+
+.page-link {
+    font-size: 13px;
+}
+
+
+/* hr {
+    border: 1px solid var(--bs-gray-100);
+} */
+
+.card-body {
+    padding: 2rem;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+p {
+    color: var(--bs-gray-600);
+}
+
+
+/*==================================================================
+[ Login ] */
+
+.login-img {
+    background: url(../../../Assets/img/fondos/login.jpg);
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: left;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    content: "";
+    inset: 0;
+    width: 100%;
+    background-color: #6b737d !important;
+}
+
+.login-registro-img {
+    background: url(../../../Assets/img/fondos/2.jpg);
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: right;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    content: "";
+    inset: 0;
+    width: 100%;
+    background-color: #6b737d !important;
+}
+
+.show-hide {
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide span:before {
+    content: "Ocultar";
+}
+
+.show-hide span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-registro {
+    position: absolute;
+    top: 42px;
+    right: 25px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-registro span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-registro span:before {
+    content: "Ocultar";
+}
+
+.show-hide-registro span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-registro-confirm {
+    position: absolute;
+    top: 42px;
+    right: 25px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-registro-confirm span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-registro-confirm span:before {
+    content: "Ocultar";
+}
+
+.show-hide-registro-confirm span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-cliente {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-cliente span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-cliente span:before {
+    content: "Ocultar";
+}
+
+.show-hide-cliente span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-cliente-confirm {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-cliente-confirm span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-cliente-confirm span:before {
+    content: "Ocultar";
+}
+
+.show-hide-cliente-confirm span.show:before {
+    content: "Mostrar";
+}
+
+
+/*==================================================================
+[ Validating ] */
+
+.was-validated .form-control:valid:focus,
+.form-control.is-valid:focus {
+    /* border-color: #198754; */
+    /* box-shadow: 0 0 0 0.25rem rgb(25 135 84 / 25%); */
+    border-color: #f8a25c;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 8%) inset, 0 0 8px rgb(228 108 10 / 30%);
+}
+
+.was-validated .form-control:valid,
+.form-control.is-valid {
+    border-color: #ced4da;
+}
+
+.was-validated .form-control:invalid:focus,
+.form-control.is-invalid:focus {
+    /* border-color: #dc3545; */
+    /* box-shadow: 0 0 0 0.25rem rgb(220 53 69 / 25%); */
+    box-shadow: none;
+}
+
+html.dark .was-validated .form-control:valid:focus,
+.form-control.is-valid:focus {
+    border-color: var(--bs-gray-700);
+}
+
+html.dark .was-validated .form-control:valid,
+.form-control.is-valid {
+    border-color: var(--bs-gray-700);
+}
+
+
+/*==================================================================
+[ Form ] */
+
+.form-group+.form-group {
+    border-top: none;
+    /* padding-top: 16px; */
+    /* padding-top: 1rem; */
+}
+
+.form-control {
+    -webkit-box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%);
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%);
+}
+
+html.dark .form-control {
+    background-color: #282d36;
+    border-color: var(--bs-gray-700);
+    color: #EEE;
+}
+
+html.dark .card.card-big-info .card-body {
+    padding: 0;
+    background: #21262d;
+}
+
+
+/*==================================================================
+[ Sign Up Registro ] */
+
+.body-sign .card-sign .card-body {
+    border-top-color: none;
+}
+
+.body-sign .card-sign .card-body {
+    border-top: none;
+}
+
+
+/*==================================================================
+[ Loading ] */
+
+
+/* Loading Overlay */
+
+.loading-panel-showing {
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-panel-showing>.loading-panel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-panel {
+    transition: visibility 0s ease-in-out 0.5s, opacity 0.5s ease-in-out;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    /* background: #FFF; */
+    background-color: #288a7d1f;
+    border-radius: 0px;
+    z-index: 10;
+    display: none;
+}
+
+html.dark .loading-panel {
+    background-color: #0e36309e;
+}
+
+
+/* Loading Panel 2 */
+
+.loading-panel-showing2 {
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-panel-showing2>.loading-panel2 {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-panel2 {
+    transition: visibility 0s ease-in-out 0.5s, opacity 0.5s ease-in-out;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    /* background: #FFF; */
+    background-color: #288a7d1f;
+    border-radius: 0px;
+    z-index: 10;
+    display: none;
+}
+
+html.dark .loading-panel2 {
+    background-color: #0e36309e;
+}
+
+
+/* Loading Overlay */
+
+.loading-element-showing {
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-element-showing>.loading-element {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-element {
+    transition: visibility 0s ease-in-out 0.5s, opacity 0.5s ease-in-out;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    /* background: #FFF; */
+    background-color: #288a7d1f;
+    border-radius: 0px;
+    z-index: 10;
+    display: none;
+    margin-left: 12px;
+    margin-top: 23px;
+    width: calc(100% - 24px);
+}
+
+html.dark .loading-element {
+    background-color: #0e36309e;
+}
+
+
+/* Loading Overlay */
+
+.loading-form-showing {
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-form-showing>.loading-form {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-form {
+    transition: visibility 0s ease-in-out 0.5s, opacity 0.5s ease-in-out;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    /* background: #FFF; */
+    background-color: #288a7d1f;
+    border-radius: 0px;
+    z-index: 10;
+    display: none;
+}
+
+html.dark .loading-form {
+    background-color: #0e36309e;
+}
+
+
+/*==================================================================
+[ ToolTips ] */
+
+.custom-tooltip {
+    --bs-tooltip-bg: #006499;
+    font-size: 11px;
+    padding: 7px 5px;
+}
+
+
+/**=====================
+    Custom Autocomplete CSS
+==========================**/
+
+.ui-autocomplete {
+    height: 300px !important;
+    overflow-y: auto !important;
+    overflow-X: hidden !important;
+    border-radius: 4px;
+}
+
+.ui-widget.ui-widget-content {
+    border: 1px solid #3a99a854;
+    z-index: 350;
+    -webkit-box-shadow: 0 1px 2px 0 rgb(0 0 0 / 20%) !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 20%) !important;
+}
+
+.ui-widget-content a {
+    color: #333333;
+}
+
+.ui-widget-content a span {
+    color: var(--primary);
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active,
+a.ui-button:active,
+.ui-button:active,
+.ui-button.ui-state-active:hover {
+    border: 1px solid #ffffff;
+    background: var(--primary);
+    font-weight: normal;
+    color: #ffffff !important;
+}
+
+.ui-state-active .text-main,
+.ui-widget-content .ui-state-active .text-main,
+.ui-widget-header .ui-state-active .text-main,
+a.ui-button:active .text-main,
+.ui-button:active .text-main,
+.ui-button.ui-state-active .text-main:hover {
+    color: var(--secondary) !important;
+}
+
+.ui-state-active .small-text,
+.ui-widget-content .ui-state-active .small-text,
+.ui-widget-header .ui-state-active .small-text,
+a.ui-button:active .small-text,
+.ui-button:active .small-text,
+.ui-button.ui-state-active .small-text:hover {
+    color: var(--gray-700) !important;
+}
+
+.ui-button.ui-state-active:hover {
+    transition: background 0.3s ease-in-out !important;
+}
+
+.ui-widget-content a.list-group-item-action {
+    color: var(--primary);
+}
+
+#ui-id-2 {
+    top: 182.188px !important;
+    width: calc(100% - 52px) !important;
+    z-index: 999 !important;
+    box-shadow: 0 10px 40px 0 rgb(104 113 123 / 30%);
+    border: 1px solid #eaedf1;
+}
+
+#ui-id-1 {
+    /* top: 182.188px!important;
+    width: calc(100% - 52px)!important;
+    z-index: 999!important; */
+    box-shadow: 0 10px 40px 0 rgb(104 113 123 / 30%);
+    border: 1px solid #eaedf1;
+}
+
+
+/**=====================
+    Authentication CSS Start
+==========================**/
+
+.show-hide {
+    position: absolute;
+    top: 57px;
+    right: 24px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide span:before {
+    content: "Ocultar";
+}
+
+.show-hide span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-login {
+    position: absolute;
+    top: 21px;
+    right: 55px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-login span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-login span:before {
+    content: "Ocultar";
+}
+
+.show-hide-login span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-usuarios {
+    position: absolute;
+    top: 58px;
+    right: 45px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-usuarios span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-usuarios span:before {
+    content: "Ocultar";
+}
+
+.show-hide-usuarios span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-confirm {
+    position: absolute;
+    top: 57px;
+    right: 24px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-confirm span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-confirm span:before {
+    content: "Ocultar";
+}
+
+.show-hide-confirm span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-cambiar {
+    position: absolute;
+    top: 50px;
+    right: 14px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-cambiar span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-cambiar span:before {
+    content: "Ocultar";
+}
+
+.show-hide-cambiar span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-cambiar-confirm {
+    position: absolute;
+    top: 66px;
+    right: 14px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-cambiar-confirm span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-cambiar-confirm span:before {
+    content: "Ocultar";
+}
+
+.show-hide-cambiar-confirm span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-efirma {
+    position: absolute;
+    top: 58px;
+    right: 45px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-efirma span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-efirma span:before {
+    content: "Ocultar";
+}
+
+.show-hide-efirma span.show:before {
+    content: "Mostrar";
+}
+
+.show-hide-smtp {
+    position: absolute;
+    top: 58px;
+    right: 45px;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-transform: capitalize;
+    z-index: 6;
+}
+
+.show-hide-smtp span {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+.show-hide-smtp span:before {
+    content: "Ocultar";
+}
+
+.show-hide-smtp span.show:before {
+    content: "Mostrar";
+}
+
+
+/* Plantilla summer note */
+
+#descripcion_read p {
+    margin: 0 0 0;
+}
+
+td p {
+    margin: 0 0 0;
+}
+
+
+/*-------------------------------------------
+[ Custom Paciente Express Agenda ]*/
+
+.border-paciente-express {
+    border-color: #8eb9e5 !important;
+    height: 36px !important;
+    padding: 5px 25px 6px 12px !important;
+    font-size: 12px !important;
+}
+
+.border-paciente-express-select2 {
+    height: 32.5px !important;
+    line-height: 1.7 !important;
+    padding: 6px 24px 6px 12px !important;
+    border-color: #8eb9e5 !important;
+}
+
+.buscador-agenda {
+    background: #fef7ff;
+    z-index: 999;
+}
+
+@media only screen and (max-width: 574px) {
+    .buscador-agenda {
+        max-width: 100%;
+    }
+}
+
+.input-group-text {
+    background-color: #f5f4f2;
+}
+
+
+/*-------------------------------------------
+[ Expediente ]*/
+
+.card.card-big-info .card-body>.row>div[class*="col-"]:first-child {
+    background: #f7fbff;
+}
+
+.select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
+    background-color: #337ab7 !important;
+    color: #fff !important;
+}
+
+.select2-container--bootstrap .select2-results__option--highlighted[aria-selected] i {
+    color: #fff !important;
+}
+
+.widget-summary .summary-icon {
+    margin-right: 15px;
+    width: 40px;
+    height: 40px;
+    line-height: 43px;
+    font-size: 51.2px;
+    font-size: 1.2rem;
+    text-align: center;
+    color: #fff;
+    border-radius: 55px;
+}
+
+.widget-summary .summary {
+    min-height: 45px;
+    word-break: break-all;
+}
+
+.timeline .tm-body:after {
+    background: linear-gradient(to bottom, rgba(80, 80, 80, 0) 0%, rgb(48 151 246) 8%, #d64c88 92%, rgba(80, 80, 80, 0) 100%);
+    content: '';
+    display: block;
+    height: 100%;
+    left: 140px;
+    margin-left: -2px;
+    position: absolute;
+    top: -12px;
+    width: 3px;
+    z-index: 0;
+    opacity: 0.35;
+}
+
+.timeline.timeline-simple .tm-body .tm-items>li:before {
+    background: #e76b0d;
+    box-shadow: 0 0 0 3px #FFF, 0 0 0 6px #3097F6;
+}
+
+
+@media (min-width: 1200px) {
+    .col-xl-1-5 {
+        flex: 0 0 30%;
+        max-width: 30%;
+    }
+}
+
+
+@media (min-width: 1200px) {
+    .col-xl-4-5 {
+        flex: 0 0 70%;
+        max-width: 70%;
+    }
+}
+
+
+.tm-box {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* select2-results__option select2-results__option--highlighted */
+
+
+/*-------------------------------------------
+[ Style ]*/
+
+.fs-10 {
+    font-size: 10px;
+}
+
+.fs-11 {
+    font-size: 11px;
+}
+
+.fs-12 {
+    font-size: 12px;
+}
+
+.fs-14 {
+    font-size: 14px;
+}
+
+.fs-16 {
+    font-size: 16px;
+}
+
+.text-shadow {
+    text-shadow: 1px 1px 1px var(--bs-gray-400);
+}
+
+.oculto {
+    display: none;
+    /* Oculta el contenido inicialmente */
+}
+
+
+/*-------------------------------------------
+[ Custom Max and min width ]*/
+
+.max-wd-60 {
+    max-width: 60px;
+}
+
+.max-wd-80 {
+    max-width: 80px;
+}
+
+.max-wd-100 {
+    max-width: 100px;
+}
+
+.max-wd-120 {
+    max-width: 120px;
+}
+
+.max-wd-140 {
+    max-width: 140px;
+}
+
+.max-wd-150 {
+    max-width: 150px;
+}
+
+.max-wd-160 {
+    max-width: 160px;
+}
+
+.max-wd-180 {
+    max-width: 180px;
+}
+
+.max-wd-200 {
+    max-width: 200px;
+}
+
+.max-wd-240 {
+    max-width: 240px;
+}
+
+.max-wd-250 {
+    max-width: 250px;
+}
+
+.max-wd-260 {
+    max-width: 260px;
+}
+
+.max-wd-280 {
+    max-width: 280px;
+}
+
+.max-wd-300 {
+    max-width: 300px;
+}
+
+.max-wd-350 {
+    max-width: 350px;
+}
+
+.max-wd-400 {
+    max-width: 400px;
+}
+
+.max-wd-500 {
+    max-width: 500px;
+}
+
+.max-wd-600 {
+    max-width: 600px;
+}
+
+.max-wd-700 {
+    max-width: 700px;
+}
+
+.max-wd-800 {
+    max-width: 800px;
+}
+
+.min-wd-30 {
+    min-width: 30px;
+}
+
+.min-wd-40 {
+    min-width: 40px;
+}
+
+.min-wd-50 {
+    min-width: 50px;
+}
+
+.min-wd-60 {
+    min-width: 60px;
+}
+
+.min-wd-80 {
+    min-width: 80px;
+}
+
+.min-wd-100 {
+    min-width: 100px;
+}
+
+.min-wd-120 {
+    min-width: 120px;
+}
+
+.min-wd-140 {
+    min-width: 140px;
+}
+
+.min-wd-150 {
+    min-width: 150px;
+}
+
+.min-wd-160 {
+    min-width: 160px;
+}
+
+.min-wd-180 {
+    min-width: 180px;
+}
+
+.min-wd-200 {
+    min-width: 200px;
+}
+
+.min-wd-220 {
+    min-width: 220px;
+}
+
+.min-wd-240 {
+    min-width: 240px;
+}
+
+.min-wd-250 {
+    min-width: 250px;
+}
+
+.min-wd-260 {
+    min-width: 260px;
+}
+
+.min-wd-280 {
+    min-width: 280px;
+}
+
+.min-wd-300 {
+    min-width: 300px;
+}
+
+.min-wd-350 {
+    min-width: 350px;
+}
+
+.min-wd-400 {
+    min-width: 400px;
+}
+
+.min-wd-415 {
+    min-width: 415px;
+}
+
+.min-wd-425 {
+    min-width: 425px;
+}
+
+.min-wd-500 {
+    min-width: 500px;
+}
+
+.min-wd-600 {
+    min-width: 600px;
+}
+
+.min-wd-700 {
+    min-width: 700px;
+}
+
+.min-wd-800 {
+    min-width: 800px;
+}
+
+/* ==========================================
+   HistoMedic Preloader & Section Transitions
+   ========================================== */
+
+:root {
+    --preloader-primary: #008fe2;
+    --preloader-secondary: #2d529f;
+}
+
+/* Disable scroll while loading */
+body.loading-active {
+    overflow: hidden !important;
+}
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 1;
+    visibility: visible;
+}
+
+.preloader.preloader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader.preloader-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.preloader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.preloader-logo-container {
+    margin-bottom: 20px;
+    animation: preloader-logo-pulse 2s infinite ease-in-out;
+}
+
+.preloader-logo {
+    height: 55px;
+    width: auto;
+    display: block;
+}
+
+.preloader-pulse {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ecg-svg {
+    width: 150px;
+    height: 40px;
+}
+
+.ecg-path {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: ecg-sweep 1.8s infinite linear;
+    filter: drop-shadow(0 0 3px var(--preloader-primary));
+}
+
+.preloader-text {
+    font-size: 0.85rem;
+    color: var(--preloader-secondary);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: preloader-text-pulse 1.5s infinite ease-in-out;
+    margin-top: 5px;
+}
+
+/* Preloader Animations */
+@keyframes ecg-sweep {
+    0% {
+        stroke-dashoffset: 200;
+    }
+
+    60% {
+        stroke-dashoffset: 0;
+    }
+
+    100% {
+        stroke-dashoffset: -200;
+    }
+}
+
+@keyframes preloader-logo-pulse {
+
+    0%,
+    100% {
+        transform: scale(0.97);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+}
+
+@keyframes preloader-text-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}

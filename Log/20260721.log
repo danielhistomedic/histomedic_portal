@@ -1,0 +1,2 @@
+[2026-07-21T09:17:55.443266-06:00] histomedic.ERROR: mensaje: SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión, archivo: C:\xampp\htdocs\histomedic_portal\Libraries\Core\Conexion.php, linea: 39, codigo: 2002 [] []
+[2026-07-21T09:18:10.387509-06:00] histomedic.ERROR: mensaje: SQLSTATE[HY000] [2002] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión, archivo: C:\xampp\htdocs\histomedic_portal\Libraries\Core\Conexion.php, linea: 39, codigo: 2002 [] []

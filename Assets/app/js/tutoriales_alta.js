@@ -1,0 +1,560 @@
+/*==================================================================
+[ Variables de Archivo ]*/
+var controller = "Tutoriales";
+
+let table;
+let tableElement = "#tableRecords";
+let tableElementJS = "tableRecords";
+let configTable = "";
+
+let formElement = document.getElementById('formRegistration');
+let formElementJS = "#formRegistration";
+
+let list = document.getElementById('record_list');
+let editar = document.getElementById('create_edit');
+let view = document.getElementById('view');
+
+var divLoading = document.querySelector('.loading-panel');
+
+
+/*==================================================================
+[ DOMContentLoaded ]*/
+
+document.addEventListener("DOMContentLoaded", function(event) {
+
+
+    /*==================================================================
+    [ Form ]*/
+
+    /*-------------------------------------------
+    [ Form - Agregar evento onsubmit ala todos los formularios de la pagina ]*/
+    // Fetch all the forms we want to apply custom Bootstrap validation styles to
+    var forms = document.getElementsByClassName('needs-validation');
+
+    // Loop over them and prevent submission
+    var validation = Array.prototype.filter.call(forms, function(form) {
+        form.addEventListener('submit', function(event) {
+            if (form.checkValidity() === false) {
+                event.preventDefault();
+                event.stopPropagation();
+                form.classList.add('was-validated');
+            } else {
+                set(event);
+            }
+        }, false);
+    });
+
+
+    /*==================================================================
+    [ Botons de Accion ]*/
+
+
+    /*-------------------------------------------
+    [ Agregar evento click a Nuevo  ]*/
+    if (document.getElementById("btnCrear")) {
+        let btnElement = document.getElementById('btnCrear');
+        btnElement.onclick = function() { fntNew() };
+    }
+
+    /*-------------------------------------------
+    [ Agregar evento click a Editar  ]*/
+
+    if (document.getElementById("btnEditar")) {
+        let btnElement = document.getElementById('btnEditar');
+        btnElement.onclick = function() { fntEdit(this) };
+    }
+
+    /*-------------------------------------------
+    [ Agregar evento click a Cancelar Edicion/Creación   ]*/
+
+    if (document.querySelector(".btnReturnList")) {
+        let btnElement = document.querySelectorAll('.btnReturnList');
+        for (let index = 0; index < btnElement.length; index++) {
+            const element = btnElement[index];
+            element.onclick = function() { fntReturnList() };
+        }
+    }
+
+
+    /*==================================================================
+    [ DataTable ]*/
+
+    if (document.getElementById(tableElementJS)) {
+
+        /* Inicializamos lo filtros de columna */
+        var elemento_clone = tableElement + ' thead tr';
+        var elemento_appendto = tableElement + ' thead';
+        $(elemento_clone).clone(true).appendTo(elemento_appendto);
+
+        var elemento_each = tableElement + ' thead tr:eq(1) th';
+        $(elemento_each).each(function(i) {
+
+            //Nombre de la columna
+            var title = $(this).text();
+
+            //Crear el elemento imput en cada columna
+            $(this).html('<div class="form-group mb-0"><input type="text" style="max-height: 12px;" class="form-control form-control-sm text-center" placeholder="Filtrar ' + title + '"/></div>');
+
+            // EVento del input creado en cada columna
+            $('input', this).on('keyup change', function() {
+                if (table.column(i).search() != this.value) {
+                    table
+                        .column(i)
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+        /*-------------------------------------------
+        [ DataTable Inicializa ]*/
+        setConfigTable(controller, 'getListaRecords');
+        table = $(tableElement).DataTable(configTable);
+
+        /*-------------------------------------------
+        [ DataTable - Se ejecuta después de inicializar la tabla ]*/
+        $(tableElement).on('init.dt', function() {
+            validaPermisoExportar(menu);
+        });
+
+        /*-------------------------------------------
+        [ DataTable - Se ejecuta después de terminar ajax ]*/
+        $(tableElement).on('xhr.dt', function(e, settings, json, xhr) {});
+
+        /*-------------------------------------------
+         [ DataTable - Se ejecuta después de redibujarse la tabla ]*/
+        $(tableElement).on('draw.dt', function() {
+            table.columns.adjust();
+        });
+
+        /*-------------------------------------------
+        [ DataTable - Se ejecuta después de dar click en el primer elemento td del tr de la tabla ]*/
+        $(tableElement).on('click', 'tbody tr>td', function() {});
+
+    }
+
+});
+
+/*==================================================================
+[ Window ]*/
+
+window.addEventListener('load', function() {
+
+
+}, false)
+
+$(window).resize(function() {
+    if ($.fn.DataTable.isDataTable(table)) {
+        table.columns.adjust();
+    }
+});
+
+$(document).on('click', '[data-bs-toggle="sidebar"]', function(event) {
+    adjustColumns();
+});
+
+function adjustColumns() {
+    if ($.fn.DataTable.isDataTable(table)) {
+        setTimeout(() => {
+            table.columns.adjust();
+        }, 200);
+    }
+}
+
+/*==================================================================
+[ Funciones Fill Selects e Inicializa Select2]*/
+
+
+/*==================================================================
+[ Barra de Botones y Botones de Accion ]*/
+
+function fntNew() {
+
+    /*-------------------------------------------
+    [ Activar/Desactivar ]*/
+    document.getElementById("btnCrear").classList.add("active");
+    document.querySelector(".btnReturnList").classList.remove("active");
+
+
+    /*-------------------------------------------
+    [ Limpiar Form ]*/
+    document.getElementById('record_id').value = '';
+    resetForm(formElement, formElementJS);
+
+
+    /*-------------------------------------------
+    [ Asignar variables ]*/
+    view.style.display = "none";
+    list.style.display = "none";
+    editar.style.display = "block";
+
+    //-----------------------------------
+    //[ Animación de Paneles ]
+
+    //Elemento que dispara la animación
+    let eLOrigen = document.getElementById("btnCrear");
+
+    //Elemento que recibe la animación
+    let eLDestino = editar;
+
+    // Ejecuta Funcion de animacion mostrar el Panel de Edición de Datos
+    animationButton(eLOrigen, eLDestino);
+
+}
+
+function fntReturnList() {
+
+    /*-------------------------------------------
+    [ Activar/Desactivar ]*/
+    document.getElementById("btnCrear").classList.remove("active");
+    document.querySelector(".btnReturnList").classList.add("active");
+
+    /*-------------------------------------------
+    [ Asignación de variables ]*/
+    list.style.display = "block";
+    editar.style.display = "none";
+    view.style.display = "none";
+
+    //-----------------------------------
+    //[ Animación de Paneles ]
+
+    //Elemento que dispara la animación
+    let eLOrigen = document.querySelector(".btnReturnList");
+
+    //Elemento que recibe la animación
+    let eLDestino = list;
+
+    // Ejecuta Funcion de animacion mostrar el Panel de Edición de Datos
+    animationButton(eLOrigen, eLDestino);
+
+}
+
+function set(event) {
+
+    /*-------------------------------------------
+    [ Evita la recarga de la pagina. ]*/
+    event.preventDefault();
+
+    /*-------------------------------------------
+    [ Mostrar Loading en div. ]*/
+    divLoading.style.display = "flex";
+
+    /*-------------------------------------------
+    [ Ajax ]*/
+    postFunction(formElement, controller, 'setRecord', function(responseObj) {
+
+        if (responseObj.respuesta == "ok") {
+
+            /** -- Recargar tabla -- */
+            table.ajax.reload(null, false);
+
+            /** -- Regresar a Listado -- */
+            fntReturnList();
+
+            /** -- Mensaje de Alerta -- */
+            alerta_success(responseObj, divLoading);
+
+        } else {
+
+            /** -- Mensaje de Alerta -- */
+            alerta_error(responseObj, divLoading);
+        }
+
+    });
+
+}
+
+function fntEdit(btnElement) {
+
+    /*-------------------------------------------
+    [ Activar/Desactivar ]*/
+    document.getElementById("btnCrear").classList.remove("active");
+    document.querySelector(".btnReturnList").classList.remove("active");
+
+    /*-------------------------------------------
+    [ Obtiene id de registro ]*/
+    var idRegistro;
+    if (btnElement.getAttribute("data-id")) {
+        idRegistro = btnElement.getAttribute("data-id");
+    } else {
+        idRegistro = document.getElementById("record_id").value;
+    }
+
+    /*-------------------------------------------
+    [ Loading ]*/
+    divLoading.style.display = 'flex';
+
+    /*-------------------------------------------
+     [ Ajax ]*/
+    var formData = new FormData();
+    formData.append('record_id', idRegistro);
+    postFunctionData(formData, controller, 'getRecord', function(responseObj) {
+
+        if (responseObj.respuesta == "ok") {
+
+            // --- Carga los datos recibidos ---
+            cargarDatosEdit(responseObj);
+
+            /*-------------------------------------------
+            [ Animación de Paneles ]*/
+            view.style.display = "none";
+            list.style.display = "none";
+            editar.style.display = "block";
+
+            //Elemento que dispara la animación
+            let eLOrigen = $(btnElement);
+
+            //Elemento que recibe la animación
+            let eLDestino = editar;
+
+            // Ejecuta Funcion de animacion mostrar el Panel de Edición de Datos
+            animationButton(eLOrigen, eLDestino);
+
+        } else {
+
+            /** -- Mensaje de Alerta -- */
+            alerta_error(responseObj, divLoading);
+        }
+
+        /*-------------------------------------------
+        [ Loading ]*/
+        divLoading.style.display = 'none';
+
+    });
+
+}
+
+
+
+/*==================================================================
+[ Botones Datatable ]*/
+
+function fntActive(btnElement) {
+
+    /*-------------------------------------------
+    [ Obtiene id de registro ]*/
+    let idRegistro = btnElement.getAttribute("data-id");
+
+    /*-------------------------------------------
+      [ Loading ]*/
+    divLoading.style.display = 'flex';
+
+    /*-------------------------------------------
+    [ Ajax ]*/
+    var formData = new FormData();
+    formData.append('record_id', idRegistro);
+    formData.append('estatus', 1);
+    postFunctionData(formData, controller, 'setEstatusRecord', function(responseObj) {
+        if (responseObj.respuesta == "ok") {
+
+            // --- Recarga datos de tabla ---
+            table.ajax.reload(null, false);
+
+            /** -- Mensaje de Alerta -- */
+            alerta_success(responseObj, divLoading);
+        } else {
+
+            /** -- Mensaje de Alerta -- */
+            alerta_error(responseObj, divLoading);
+        }
+
+        /*-------------------------------------------
+      [ Loading ]*/
+        divLoading.style.display = 'none';
+
+    });
+
+}
+
+
+
+function fntDeleteRecord(btnElement) {
+
+    /*-------------------------------------------
+    [ Obtiene id de registro ]*/
+    let idRegistro = btnElement.getAttribute("data-id");
+
+    /*-------------------------------------------
+      [ Loading ]*/
+    divLoading.style.display = 'flex';
+
+    /*-------------------------------------------
+    [ Ajax ]*/
+    var formData = new FormData();
+    formData.append('record_id', idRegistro);
+    formData.append('estatus', 0);
+    postFunctionData(formData, controller, 'setEstatusRecord', function(responseObj) {
+        if (responseObj.respuesta == "ok") {
+
+            // --- Recarga datos de tabla ---
+            table.ajax.reload(null, false);
+
+            /** -- Mensaje de Alerta -- */
+            alerta_success(responseObj, divLoading);
+        } else {
+
+            /** -- Mensaje de Alerta -- */
+            alerta_error(responseObj, divLoading);
+        }
+
+        /*-------------------------------------------
+      [ Loading ]*/
+        divLoading.style.display = 'none';
+
+    });
+
+}
+
+
+function fntView(btnElement) {
+
+
+    /*-------------------------------------------
+    [ Activar/Desactivar ]*/
+    document.getElementById("btnCrear").classList.remove("active");
+    document.querySelector(".btnReturnList").classList.remove("active");
+
+    /*-------------------------------------------
+     [ Obtiene id de registro ]*/
+    let idRegistro = btnElement.getAttribute("data-id");
+
+    /*-------------------------------------------
+    [ Loading ]*/
+    divLoading.style.display = 'flex';
+
+
+    /*-------------------------------------------
+     [ Ajax ]*/
+    var formData = new FormData();
+    formData.append('record_id', idRegistro);
+    postFunctionData(formData, controller, 'getRecord', function(responseObj) {
+
+        if (responseObj.respuesta == "ok") {
+
+            // --- Cargar datos recibidos ---
+            cargarDatos(responseObj);
+
+            //-----------------------------------
+            //[ Animación de Paneles ]
+            list.style.display = "none";
+            editar.style.display = "none";
+            view.style.display = "block";
+
+            //Elemento que dispara la animación
+            let eLOrigen = $('.view');
+
+            //Elemento que recibe la animación
+            let eLDestino = view;
+
+            // Ejecuta Funcion de animacion mostrar el Panel de Edición de Datos
+            animationButton(eLOrigen, eLDestino);
+
+        } else {
+
+            /** -- Mensaje de Alerta -- */
+            alerta_error(responseObj, divLoading);
+        }
+
+        // --- Restablecer  ---
+        divLoading.style.display = 'none';
+    });
+
+}
+
+
+/*==================================================================
+[ Carga de Datos ]*/
+
+function cargarDatosEdit(responseObj) {
+
+    /*-------------------------------------------
+    [ Obtiene datos de Form  ]*/
+    document.getElementById("record_id").value = responseObj.data.id;
+    document.getElementById("titulo").value = responseObj.data.titulo;
+    document.getElementById("archivo").value = responseObj.data.archivo;
+    document.getElementById("menus").value = responseObj.data.menu;
+    document.getElementById("submenu").value = responseObj.data.submenu;
+    document.getElementById("descripcion").value = responseObj.data.descripcion;
+
+}
+
+function cargarDatos(responseObj) {
+
+    /*-------------------------------------------
+    [ Llena los datos del form view  ]*/
+    document.getElementById("record_id").value = responseObj.data.id;
+    document.getElementById("titulo_read").innerHTML = responseObj.data.titulo;
+    document.getElementById("archivo_read").innerHTML = '<span><a style="text-decoration: underline;" href="' + responseObj.data.archivo + '" target="_blank">' + responseObj.data.archivo + '</a></span>';
+    document.getElementById("menu_read").innerHTML = responseObj.data.menu;
+    document.getElementById("submenu_read").innerHTML = responseObj.data.submenu;
+    document.getElementById("descripcion_read").innerHTML = responseObj.data.descripcion;
+
+    let estatus =
+        responseObj.data.activo == 1 ?
+        '<span class="mb-1 mt-1 me-1 btn btn-xs btn-success"><i class="fa-sharp fa-regular fa-circle-check"></i> Activo</span>' :
+        '<span class="mb-1 mt-1 me-1 btn btn-xs btn-danger"><i class="fa-sharp fa-regular fa-circle-xmark"></i> Eliminado</span>';
+    document.getElementById("estatus_read").innerHTML = estatus;
+
+    document.getElementById("fechaRegistro_read").innerHTML = responseObj.data.updated_at;
+    document.getElementById("usuarioRegistro_read").innerHTML = responseObj.data.usuario;
+
+}
+
+
+/*==================================================================
+[ DataTable ]*/
+function setConfigTable(controlador, metodo) {
+
+    configTable = {
+        orderCellsTop: true,
+        fixedHeader: true,
+        scrollX: "100%",
+        "destroy": true,
+        "select": true,
+        "order": [],
+        "iDisplayLength": 5,
+        "lengthMenu": [
+            [5, 10, 25, 50, 100, -1],
+            [5, 10, 25, 50, 100, "Todos"]
+        ],
+        'ajax': {
+            "url": " " + base_url + "/" + controlador + "/" + metodo + "",
+            'dataSrc': ''
+        },
+        dom: 'Blfrtip',
+        'buttons': [{
+                extend: 'excelHtml5',
+                autoFilter: true,
+                sheetName: 'System',
+                extend: 'excel',
+                messageTop: "",
+                title: 'Lista de Registros',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'colvis',
+                postfixButtons: ['colvisRestore']
+            }
+        ],
+        columnDefs: [
+            { className: "text-start", targets: [2, 3] },
+            { className: "text-start text-wrap min-wd-180 max-wd-300", targets: [1] },
+            { className: "text-start text-wrap min-wd-180 max-wd-300", targets: [4] },
+            { className: "text-center", targets: [0, 5] }
+        ],
+        "columns": [
+            { "data": "options" },
+            { "data": "titulo" },
+            { "data": "menu" },
+            { "data": "submenu" },
+            { "data": "descripcion" },
+            { "data": "activo" }
+
+        ],
+        'language': idioma_espanol
+
+    };
+
+}

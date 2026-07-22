@@ -1,0 +1,10 @@
+# Configuración de git para HistoMedic
+
+# Ignorar archivos de configuración del entorno
+.env
+
+# Ignorar XAMPP u otros temporales si los hubiera
+.DS_Store
+Thumbs.db
+
+Assets/files/descargas/*

@@ -1,0 +1,129 @@
+html.dark .checkbox-primary label:before,
+.checkbox-primary label:before {
+    background: #3097F6;
+    border-color: #188bf5;
+}
+
+html.dark .checkbox-text-primary input[type="checkbox"]:checked+label:after,
+.checkbox-text-primary input[type="checkbox"]:checked+label:after {
+    color: #3097F6;
+}
+
+html.dark .radio-primary input[type="radio"]:checked+label:after,
+.radio-primary input[type="radio"]:checked+label:after {
+    background: #3097F6;
+    box-shadow: 0px 0px 1px #3097F6;
+}
+
+.switch.switch-primary .ios-switch .on-background {
+    background: #3097F6;
+}
+
+.progress-bar {
+    background-color: #3097F6;
+}
+
+.progress .progress-bar-primary {
+    background-color: #3097F6;
+}
+
+.slider-primary .ui-slider-range,
+.slider-primary .ui-slider-handle {
+    background: #3097F6;
+}
+
+.slider-gradient.slider-primary .ui-slider-range,
+.slider-gradient.slider-primary .ui-slider-handle {
+    background-image: linear-gradient(to left, #61b0f8 0, #3097F6 50%, #0a7ee9 100%);
+}
+
+.slider-gradient.ui-slider-vertical.slider-primary .ui-slider-range,
+.slider-gradient.ui-slider-vertical.slider-primary .ui-slider-handle {
+    background-image: linear-gradient(to right, #61b0f8 0, #3097F6 50%, #0a7ee9 100%);
+}
+
+.datepicker thead tr:first-child th:hover,
+.datepicker tfoot tr th:hover,
+.datepicker table tr td span:hover {
+    background: #3097F6;
+}
+
+.datepicker .datepicker-switch:hover,
+.datepicker .prev:hover,
+.datepicker .next:hover {
+    background: #3097F6;
+}
+
+.datepicker table thead tr:last-child th:hover {
+    color: #3097F6;
+}
+
+.datepicker table tbody tr td.day:hover {
+    background: #3097F6;
+}
+
+.datepicker table tbody tr td.day.active {
+    background: #0a7ee9;
+}
+
+html:not(.sidebar-light) .datepicker.datepicker-dark {
+    background: transparent;
+}
+
+html:not(.sidebar-light) .datepicker.datepicker-dark table tbody tr td.day:hover {
+    background: #3097F6;
+}
+
+html:not(.sidebar-light) .datepicker.datepicker-dark table tbody tr td.day.active {
+    background: #0a7ee9;
+}
+
+.datepicker.datepicker-primary table thead tr:first-child {
+    background-color: #3097F6;
+}
+
+.datepicker.datepicker-primary table thead tr:first-child th:hover {
+    background-color: #0a7ee9;
+}
+
+.datepicker.datepicker-primary table thead tr:last-child {
+    background-color: #48a3f7;
+}
+
+.datepicker.datepicker-primary table thead tr:last-child th:hover {
+    background-color: #3097F6;
+    color: #FFF;
+}
+
+.select2-container-multi .select2-choices .select2-search-choice {
+    background: #3097F6;
+}
+
+.table>thead>tr>td.primary,
+.table>tbody>tr>td.primary,
+.table>tfoot>tr>td.primary,
+.table>thead>tr>th.primary,
+.table>tbody>tr>th.primary,
+.table>tfoot>tr>th.primary,
+.table>thead>tr.primary>td,
+.table>tbody>tr.primary>td,
+.table>tfoot>tr.primary>td,
+.table>thead>tr.primary>th,
+.table>tbody>tr.primary>th,
+.table>tfoot>tr.primary>th {
+    background-color: #3097F6 !important;
+}
+
+.dataTables_processing {
+    background-color: #3097F6;
+}
+
+.liquid-meter-wrapper .liquid-meter-selector a.active {
+    color: #3097F6;
+}
+
+.multiselect-container>.active>a,
+.multiselect-container>.active>a:hover,
+.multiselect-container>.active>a:focus {
+    background-color: #3097F6;
+}
